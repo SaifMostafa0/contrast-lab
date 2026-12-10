@@ -1,26 +1,94 @@
 @import "tailwindcss";
 
+/*
+ * UI colour tokens. Every text/background pairing here is checked by
+ * src/lib/__tests__/ui-contrast.test.ts with the app's own WCAG implementation,
+ * so the tool passes the checks it teaches. Keep values as #rrggbb so the test can read them.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  color-scheme: light dark;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --ui-canvas: #f4f3ef;
+  --ui-surface: #ffffff;
+  --ui-sunken: #ebe9e3;
+  --ui-ink: #1a1b1f;
+  --ui-muted: #56585f;
+  --ui-line: #d6d3ca;
+  --ui-line-strong: #7c7d83;
+  --ui-accent: #2f43c4;
+  --ui-accent-ink: #ffffff;
+  --ui-pass: #1e6b3a;
+  --ui-fail: #b12a1f;
+  --ui-warn: #8a5300;
+  --ui-focus: #2f43c4;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --ui-canvas: #121316;
+    --ui-surface: #1b1c20;
+    --ui-sunken: #24252b;
+    --ui-ink: #ecebe6;
+    --ui-muted: #a6a7ad;
+    --ui-line: #33353c;
+    --ui-line-strong: #7b7d85;
+    --ui-accent: #a5b4ff;
+    --ui-accent-ink: #121316;
+    --ui-pass: #7fd99a;
+    --ui-fail: #ff9d92;
+    --ui-warn: #f2c063;
+    --ui-focus: #a5b4ff;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --color-canvas: var(--ui-canvas);
+  --color-surface: var(--ui-surface);
+  --color-sunken: var(--ui-sunken);
+  --color-ink: var(--ui-ink);
+  --color-muted: var(--ui-muted);
+  --color-line: var(--ui-line);
+  --color-line-strong: var(--ui-line-strong);
+  --color-accent: var(--ui-accent);
+  --color-accent-ink: var(--ui-accent-ink);
+  --color-pass: var(--ui-pass);
+  --color-fail: var(--ui-fail);
+  --color-warn: var(--ui-warn);
+  --color-focus: var(--ui-focus);
+
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
+}
+
+@layer base {
+  html {
+    background: var(--ui-canvas);
+    color: var(--ui-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "ss02";
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ui-focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--ui-accent);
+    color: var(--ui-accent-ink);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
 }
