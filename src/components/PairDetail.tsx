@@ -28,7 +28,15 @@ const CHECKS: { key: WcagCheck; label: string; detail: string }[] = [
 
 /** Suggestions that change lightness by more than this are no longer a "nudge" and are hidden. */
 const MAX_FIX_DELTA_L = 0.3;
-const small = (fix: FixSuggestion | null) => (fix && Math.abs(fix.deltaL) <= MAX_FIX_DELTA_L ? fix : null);
+
+/** Keep the smaller of the two fixes always; keep the other only if it is still a small change. */
+function pickFixes(text: FixSuggestion | null, bg: FixSuggestion | null) {
+  const size = (f: FixSuggestion | null) => (f ? Math.abs(f.deltaL) : Infinity);
+  const textFirst = size(text) <= size(bg);
+  const keep = (f: FixSuggestion | null, primary: boolean) =>
+    f && (primary || Math.abs(f.deltaL) <= MAX_FIX_DELTA_L) ? f : null;
+  return { fixText: keep(text, textFirst), fixBg: keep(bg, !textFirst) };
+}
 
 type PreviewOverride = { side: "text" | "bg"; hex: string } | null;
 
@@ -45,8 +53,12 @@ export function PairDetail({ textScale, bgScale, pair, cvd, onSelect }: PairDeta
     const ratio = contrastRatio(fg.rgb, bg.rgb);
     const wcag = evaluateWcag(ratio);
     const lc = apcaContrast(fg.rgb, bg.rgb);
-    const fixText = wcag.aaNormal ? null : small(suggestLightnessFix(fg.rgb, bg.rgb, WCAG_THRESHOLDS.aaNormal));
-    const fixBg = wcag.aaNormal ? null : small(suggestLightnessFix(bg.rgb, fg.rgb, WCAG_THRESHOLDS.aaNormal));
+    const { fixText, fixBg } = wcag.aaNormal
+      ? { fixText: null, fixBg: null }
+      : pickFixes(
+          suggestLightnessFix(fg.rgb, bg.rgb, WCAG_THRESHOLDS.aaNormal),
+          suggestLightnessFix(bg.rgb, fg.rgb, WCAG_THRESHOLDS.aaNormal),
+        );
     const index = textScale.swatches.indexOf(textSwatch);
     const nearestStep = wcag.aaNormal
       ? null
@@ -167,6 +179,7 @@ export function PairDetail({ textScale, bgScale, pair, cvd, onSelect }: PairDeta
           <ul className="mt-2 grid gap-2">
             {fixText ? (
               <FixRow
+                testId="fix-text"
                 title="Adjust text"
                 original={fg}
                 fix={fixText}
@@ -176,6 +189,7 @@ export function PairDetail({ textScale, bgScale, pair, cvd, onSelect }: PairDeta
             ) : null}
             {fixBg ? (
               <FixRow
+                testId="fix-bg"
                 title="Adjust background"
                 original={bg}
                 fix={fixBg}
@@ -184,7 +198,7 @@ export function PairDetail({ textScale, bgScale, pair, cvd, onSelect }: PairDeta
               />
             ) : null}
             {!fixText && !fixBg ? (
-              <li className="text-sm text-muted">No small lightness change (under ΔL 30%) to either colour reaches 4.5:1.</li>
+              <li className="text-sm text-muted">No lightness of either colour&apos;s hue reaches 4.5:1 against the other.</li>
             ) : null}
             {nearestStep ? (
               <li className="flex flex-wrap items-center justify-between gap-2 rounded-md bg-sunken px-2.5 py-2 text-sm">
@@ -209,12 +223,14 @@ export function PairDetail({ textScale, bgScale, pair, cvd, onSelect }: PairDeta
 }
 
 function FixRow({
+  testId,
   title,
   original,
   fix,
   previewing,
   onPreview,
 }: {
+  testId: string;
   title: string;
   original: ResolvedColor;
   fix: FixSuggestion;
@@ -222,7 +238,7 @@ function FixRow({
   onPreview: (on: boolean) => void;
 }) {
   return (
-    <li className="rounded-md bg-sunken px-2.5 py-2 text-sm">
+    <li data-testid={testId} className="rounded-md bg-sunken px-2.5 py-2 text-sm">
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <span className="font-semibold">{title}</span>
         <span className="inline-flex items-center gap-1 font-mono text-xs">

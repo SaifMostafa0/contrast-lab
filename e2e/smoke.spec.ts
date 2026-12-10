@@ -23,7 +23,13 @@ test("enter a colour, inspect a failing pair, and get a shareable URL", async ({
   await expect(page.getByTestId("pair-title")).toHaveText("brand-50 text on brand-100");
   const ratio = Number(await page.getByTestId("pair-ratio").innerText().then((t) => t.replace(":1", "")));
   expect(ratio).toBeLessThan(4.5);
-  await expect(page.getByTestId("fix-it")).toBeVisible();
+  // "Fix it" offers at least one concrete colour that reaches AA.
+  const fixIt = page.getByTestId("fix-it");
+  await expect(fixIt).toBeVisible();
+  const suggestion = fixIt.locator("[data-testid=fix-text], [data-testid=fix-bg]").first();
+  await expect(suggestion).toContainText(/to #[0-9a-f]{6}/);
+  const reached = Number((await suggestion.innerText()).match(/reaching ([\d.]+):1/)![1]);
+  expect(reached).toBeGreaterThanOrEqual(4.5);
   await expect(page.getByTestId("pair-apca")).toContainText("Lc");
   await expect(page).toHaveURL(/pair=50\.100/);
 
@@ -48,4 +54,15 @@ test("fits a phone-width viewport without page-level horizontal scrolling", asyn
   await expect(page.getByTestId("pair-title")).toBeVisible();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
+});
+
+test("the colour picker shows a visible focus ring when tabbed to", async ({ page }) => {
+  await page.goto("/");
+  const picker = page.locator('input[type="color"]').first();
+  await picker.focus();
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  await expect(picker).toBeFocused();
+  const outline = await picker.evaluate((el) => getComputedStyle(el.closest("label")!).outlineStyle);
+  expect(outline).toBe("solid");
 });
