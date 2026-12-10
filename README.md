@@ -48,6 +48,8 @@ The tests check against reference values:
 
 ## Architecture
 
+For a walkthrough of the colour maths, URL state and server rendering, and the trade-offs behind each, see [docs/DESIGN.md](docs/DESIGN.md).
+
 ```
 src/
   app/
