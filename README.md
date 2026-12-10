@@ -2,6 +2,8 @@
 
 Build accessible colour palettes in OKLCH and check every text and background pairing against WCAG 2.2, with APCA alongside.
 
+**Live demo: [contrast-lab-steel.vercel.app](https://contrast-lab-steel.vercel.app)** · [example shared palette](https://contrast-lab-steel.vercel.app/?c=brand:4c6ef5,accent:f08c00&pair=500.white)
+
 ![Contrast Lab: two tonal scales, the contrast matrix and the pair preview](docs/screenshot.png)
 
 ## Why
