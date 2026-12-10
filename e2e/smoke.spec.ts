@@ -39,7 +39,7 @@ test("enter a colour, inspect a failing pair, and get a shareable URL", async ({
   await fresh.goto(shared);
   await expect(fresh.getByTestId("pair-title")).toHaveText("brand-50 text on brand-200");
   await expect(fresh.getByTestId("scale-brand")).toContainText(brandHex);
-  await expect(fresh).toHaveTitle(/brand, accent palette/);
+  await expect(fresh).toHaveTitle("brand, accent palette · Contrast Lab");
 });
 
 test("fits a phone-width viewport without page-level horizontal scrolling", async ({ page }) => {

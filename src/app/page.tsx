@@ -18,7 +18,8 @@ export async function generateMetadata({ searchParams }: PageProps<"/">): Promis
     .join(", ")}.`;
   const image = { url: `/og?${encodeState({ ...state, pair: null })}`, width: 1200, height: 630, alt: `${title} in ${SITE_NAME}` };
   return {
-    title,
+    // The layout's title template only applies to child segments, so add the suffix here.
+    title: `${title} · ${SITE_NAME}`,
     description,
     openGraph: { title: `${title} · ${SITE_NAME}`, description, images: [image] },
     twitter: { card: "summary_large_image", title: `${title} · ${SITE_NAME}`, description, images: [image.url] },
