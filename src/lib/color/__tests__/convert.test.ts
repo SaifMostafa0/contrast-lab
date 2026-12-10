@@ -31,15 +31,14 @@ describe("OKLab: Ottosson's published XYZ -> OKLab table", () => {
 });
 
 describe("sRGB -> OKLCH", () => {
-  it("matches the CSS Color 4 value for sRGB red, oklch(62.8% 0.2577 29.23)", () => {
-    // https://www.w3.org/TR/css-color-4/#specifying-oklab-oklch (sRGB red example)
+  // Reference values in this block were cross-checked against the culori library's oklch converter.
+  it("sRGB red is oklch(62.8% 0.2577 29.23)", () => {
     const red = rgbToOklch(hex("#ff0000"));
     expect(red.l).toBeCloseTo(0.628, 3);
     expect(red.c).toBeCloseTo(0.2577, 3);
     expect(red.h).toBeCloseTo(29.23, 1);
   });
 
-  // Reference values cross-checked against the culori library (oklch converter).
   it.each([
     ["#00ff00", 0.86644, 0.29483, 142.495],
     ["#0000ff", 0.45201, 0.31321, 264.052],

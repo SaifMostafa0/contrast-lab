@@ -43,8 +43,9 @@ export function toTailwindTheme(scales: readonly NamedScale[]): string {
 }
 
 /**
- * Design Tokens Community Group format (https://www.designtokens.org/tr/drafts/format/), with the
- * structured colour value from the DTCG Color Module: colorSpace + components, plus a hex fallback.
+ * Design Tokens Community Group format, with the structured colour value from the DTCG Color Module:
+ * colorSpace "oklch", components [L 0-1, C, H], plus a hex fallback.
+ * https://github.com/design-tokens/community-group/blob/main/technical-reports/color/color-type.md
  */
 export function toDesignTokens(scales: readonly NamedScale[]): string {
   const color: Record<string, Record<string, unknown>> = {};

@@ -64,7 +64,8 @@ export function apcaContrast(text: Rgb, background: Rgb): number {
 }
 
 /**
- * A coarse reading of |Lc| using the simplified "Bronze" level guidance published with APCA.
+ * A coarse reading of |Lc| using APCA's Bronze Simple Mode levels:
+ * https://readtech.org/ARC/tests/bronze-simple-mode/
  * Only a guide: real APCA conformance depends on font size and weight.
  */
 export function apcaGuidance(lc: number): string {
@@ -72,8 +73,6 @@ export function apcaGuidance(lc: number): string {
   if (abs >= 90) return "Preferred for body text";
   if (abs >= 75) return "Minimum for body text";
   if (abs >= 60) return "Minimum for other content text";
-  if (abs >= 45) return "Large or bold text, headlines";
-  if (abs >= 30) return "Minimum for non-text elements, placeholders";
-  if (abs >= 15) return "Barely perceptible; not for text";
-  return "Effectively invisible";
+  if (abs >= 45) return "Minimum for large text (over 36px)";
+  return "Below the Bronze minimum for any text";
 }

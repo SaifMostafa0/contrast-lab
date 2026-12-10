@@ -19,7 +19,7 @@ Most palette generators stop at nice-looking swatches, and most contrast checker
 - **Pair preview.** Click a cell, or press Enter on it, to see live text samples at that pairing, AA/AAA pass or fail for normal and large text, and APCA Lc labelled as the WCAG 3 draft method.
 - **Fix it.** For a failing pair, the lab finds the smallest OKLCH lightness change to the text or the background that reaches 4.5:1, keeping hue. It also points to the nearest step in your scale that already passes.
 - **Colour-vision simulation.** Protanopia, deuteranopia, tritanopia and achromatopsia for the swatches, matrix chips and preview.
-- **Export.** CSS custom properties, a Tailwind CSS 4 `@theme` block, or Design Tokens (DTCG) JSON, each with a copy button.
+- **Export.** CSS custom properties, a Tailwind CSS 4 `@theme` block, or [Design Tokens (DTCG)](https://github.com/design-tokens/community-group/blob/main/technical-reports/color/color-type.md) JSON with `oklch` values and hex fallbacks, each with a copy button.
 - **Shareable state.** The palette, the matrix scales, the selected pair and the simulation all live in the query string, for example
   `/?c=brand:4c6ef5,accent:f08c00&pair=700.50`. A shared link is rendered on the server with that palette and gets its own title and social card.
 - **Accessible by construction.** Fully keyboard-operable ARIA grid and tabs, visible focus, verdicts given as text not colour alone, responsive down to 360px, `prefers-color-scheme` and `prefers-reduced-motion` respected. A unit test checks the app's own UI colours with its own contrast code.
@@ -41,7 +41,7 @@ All colour maths is written from the specifications in dependency-free TypeScrip
 
 The tests check against reference values:
 
-- Ottosson's published XYZ → OKLab table, and the CSS Color 4 value for sRGB red, `oklch(62.8% 0.2577 29.23)`
+- Ottosson's published XYZ → OKLab table, and sRGB primaries in OKLCH (red is `oklch(62.8% 0.2577 29.23)`), cross-checked against the culori library
 - WCAG pairs everyone knows: `#777` on white is 4.48:1 (fails AA), `#767676` is 4.54:1 (passes), black on white is 21:1
 - APCA outputs from the reference `apca-w3` implementation, e.g. `#888` on `#fff` is Lc 63.06 and `#fff` on `#888` is Lc −68.54
 - Properties: hex → OKLCH → hex round-trips, gamut-mapped colours stay within one JND of the target hue and lightness, achromatopsia keeps the WCAG ratio unchanged, every exported `oklch()` value renders as the same hex the app shows
@@ -70,7 +70,7 @@ State flows one way: the server decodes `searchParams` into a `LabState`, the cl
 
 ## Running it
 
-Requires Node.js 20.9 or newer.
+Requires Node.js 22.12 or newer (Next.js itself needs 20.9; Vitest 5 needs 22.12).
 
 ```bash
 npm install
@@ -93,7 +93,7 @@ SCREENSHOT=1 npx playwright test screenshot   # refresh docs/screenshot.png
 ## Limitations
 
 - **sRGB only.** Scales are mapped into sRGB, not Display P3, so very vivid brand colours lose some chroma in the light and dark steps (they are flagged).
-- **APCA is a draft.** The Lc readout follows APCA 0.0.98G-4g and its coarse "Bronze" guidance. It is not a conformance claim, and WCAG 3 may change it.
+- **APCA is a draft.** The Lc readout follows APCA 0.0.98G-4g and its coarse [Bronze Simple Mode](https://readtech.org/ARC/tests/bronze-simple-mode/) levels. It is not a conformance claim, and WCAG 3 may change it.
 - **Text size is not modelled.** WCAG "large text" is 24px, or 18.66px bold. The matrix shows that grade but cannot know where you will use a pair.
 - **Alpha is ignored.** The contrast of translucent colours depends on what is behind them, so `#rrggbbaa` and `/ alpha` are parsed but dropped.
 - **Simulation is an approximation.** The Machado model describes typical dichromacy at full severity. Real colour vision varies, and anomalous trichromacy is milder.

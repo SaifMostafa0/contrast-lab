@@ -33,7 +33,7 @@ describe("APCA 0.0.98G-4g", () => {
 
   it("gives coarse guidance by |Lc|", () => {
     expect(apcaGuidance(-95)).toMatch(/body text/);
-    expect(apcaGuidance(50)).toMatch(/headlines/);
-    expect(apcaGuidance(5)).toMatch(/invisible/i);
+    expect(apcaGuidance(50)).toMatch(/large text/);
+    expect(apcaGuidance(5)).toMatch(/Below the Bronze minimum/);
   });
 });
