@@ -28,5 +28,12 @@
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vitest": "^5.1.2"
+  },
+  "description": "Build accessible colour palettes in OKLCH and check every pairing against WCAG 2.2 and APCA.",
+  "license": "MIT",
+  "author": "Saif Allah Mostafa",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SaifMostafa0/contrast-lab.git"
   }
 }
