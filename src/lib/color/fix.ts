@@ -48,13 +48,14 @@ function searchDirection(original: Oklch, fixed: Rgb, target: number, dir: 1 | -
     if (!passes(edge)) return null;
     pass = edge;
   }
+  let best: number = pass;
   for (let i = 0; i < 20; i++) {
-    const mid = (fail + pass) / 2;
-    if (passes(mid)) pass = mid;
+    const mid = (fail + best) / 2;
+    if (passes(mid)) best = mid;
     else fail = mid;
   }
 
-  const { rgb, hex } = candidate(original, pass);
+  const { rgb, hex } = candidate(original, best);
   const oklch = rgbToOklch(rgb);
   return {
     hex,
