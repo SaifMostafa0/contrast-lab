@@ -149,7 +149,7 @@ function ColorRow({ name, hex, index, canRemove, onHex, onRename, onRemove }: Co
     <fieldset className="rounded-lg border border-line p-3">
       <legend className="sr-only">Colour {index + 1}: {name}</legend>
       <div className="flex items-center gap-2">
-        <label className="relative size-10 shrink-0 cursor-pointer overflow-hidden rounded-md border border-line-strong" style={{ background: hex }}>
+        <label className="relative size-10 shrink-0 cursor-pointer overflow-hidden rounded-md border border-line-strong has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus" style={{ background: hex }}>
           <span className="sr-only">Pick {name}</span>
           <input
             type="color"

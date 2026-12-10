@@ -50,6 +50,13 @@ export function ContrastMatrix({ textScale, bgScale, selected, cvd, onSelect }: 
 
   const passCount = grid.flat().filter((c) => c.ratio >= 4.5).length;
 
+  const selectedCell = selected
+    ? grid[rows.findIndex((s) => s.step === selected.text)]?.[cols.indexOf(selected.bg)]
+    : undefined;
+  const selectionSummary = selectedCell
+    ? `Inspecting ${selectedCell.fg.label} on ${selectedCell.bg.label}: ${formatRatio(selectedCell.ratio)} to 1, ${selectedCell.grade}. Details in the pair preview.`
+    : "";
+
   const focusCell = (r: number, c: number) => {
     const row = Math.min(rows.length - 1, Math.max(0, r));
     const col = Math.min(cols.length - 1, Math.max(0, c));
@@ -187,6 +194,9 @@ export function ContrastMatrix({ textScale, bgScale, selected, cvd, onSelect }: 
           </tbody>
         </table>
       </div>
+      <p role="status" className="sr-only">
+        {selectionSummary}
+      </p>
       <p className="mt-3 text-xs text-muted">
         Ratios are truncated, never rounded up. <span className="font-semibold text-pass">AA</span> ≥ 4.5,{" "}
         <span className="font-semibold text-pass">AAA</span> ≥ 7, <span className="font-semibold text-warn">Large</span>{" "}

@@ -36,7 +36,7 @@ export function ContrastLab({ initialState }: { initialState: LabState }) {
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(17rem,20rem)_minmax(0,1fr)] lg:items-start">
-      <div className="flex flex-col gap-6 lg:sticky lg:top-6">
+      <div className="flex flex-col gap-6">
         <ColorList state={state} onChange={setState} />
 
         <Section title="View" headingId="view-heading">
